@@ -1,7 +1,5 @@
-# Google's deployer base ships kubectl built with an older Go than the Marketplace vulnerability scan
-# accepts (v1.37.2 / go1.26.10 flagged CVE-2026-97040 for 1.40.0). Rebuild the same kubectl version
-# with a fixed Go and drop it over the original. Check with `go version` on /opt/kubectl/*/kubectl
-# whenever the base or Go is bumped; drop this stage once the base image's kubectl passes the scan.
+# The deployer base image ships kubectl built with an older Go. Rebuild the same kubectl version with a
+# current Go and drop it over the original.
 FROM --platform=$BUILDPLATFORM golang:1.26.11 AS kubectl
 ARG KUBECTL_VERSION=v1.37.2
 RUN git clone --quiet --depth 1 --branch "${KUBECTL_VERSION}" https://github.com/kubernetes/kubernetes /src

@@ -9,15 +9,14 @@ PLATFORMS = linux/amd64
 IMAGE = $(ORG)/$(IMAGE_NAME):$(TAG)
 TRACK_IMAGE = $(ORG)/$(IMAGE_NAME):$(TRACK)
 
-# Google verifies the deployer with schema defaults only, but onPremToken is required and has no
-# default. data-test/schema.yaml gives it a default in test mode only. VERIFY_TOKEN_FILE must hold a
-# dedicated short-lived token from the "Generate On-Prem Token" workflow in odigos-io/odigos: it ends
-# up readable in the public deployer image. Never commit data-test/.
+# Marketplace verification installs the deployer with schema defaults only, but onPremToken is required
+# and has no default. data-test/schema.yaml gives it a default in test mode only, read from
+# VERIFY_TOKEN_FILE. Never commit data-test/.
 VERIFY_TOKEN_FILE ?=
 
 .PHONY: data-test
 data-test:
-	@test -n "$(VERIFY_TOKEN_FILE)" || { echo "VERIFY_TOKEN_FILE is required (see RELEASING.md)"; exit 1; }
+	@test -n "$(VERIFY_TOKEN_FILE)" || { echo "VERIFY_TOKEN_FILE is required"; exit 1; }
 	@test -s "$(VERIFY_TOKEN_FILE)" || { echo "VERIFY_TOKEN_FILE $(VERIFY_TOKEN_FILE) is empty or missing"; exit 1; }
 	@mkdir -p data-test
 	@printf '%s\n' \

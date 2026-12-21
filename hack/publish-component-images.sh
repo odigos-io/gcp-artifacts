@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes the Odigos component images referenced by schema.yaml to the Marketplace staging registry.
+# Publishes the Odigos component images referenced by schema.yaml to the Marketplace registry.
 #
 # Instead of rebuilding from source, each official release image index (registry.odigos.io) is re-indexed
 # into $DEST with the Marketplace service-name annotation on the index. The per-platform manifests are the
