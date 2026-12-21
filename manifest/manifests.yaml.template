@@ -64,6 +64,7 @@ spec:
           env:
             - name: ODIGOS_NAMESPACE
               value: "$namespace"
+            # The Odigos release that is installed (chart and component image tag), not the Marketplace version
             - name: ODIGOS_VERSION
               value: "1.40.0"
             - name: ODIGOS_AUTOSCALER_IMAGE

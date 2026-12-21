@@ -1,6 +1,6 @@
 ORG ?= gcr.io/odigos-public
 IMAGE_NAME = odigos/deployer
-TAG ?= 1.40.0
+TAG ?= 1.40.1
 # Marketplace requires every image to also carry the minor-version track tag (e.g. 1.40 for 1.40.0)
 TRACK = $(basename $(TAG))
 PLATFORMS = linux/amd64

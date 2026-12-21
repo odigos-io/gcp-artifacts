@@ -1,9 +1,10 @@
 # Variables
 ORG ?= gcr.io/odigos-public
 IMAGE_NAME = odigos
-TAG ?= 1.40.0
-# Chart version from oci://registry.odigos.io/charts/odigos (must exist for `helm pull`); keep in sync with TAG
-CHART_VERSION ?= $(TAG)
+TAG ?= 1.40.1
+# Chart version from oci://registry.odigos.io/charts/odigos (must exist for `helm pull`). TAG is the
+# Marketplace version; its patch number can run ahead of the Odigos release when only images are rebuilt.
+CHART_VERSION ?= 1.40.0
 # Marketplace requires every image to also carry the minor-version track tag (e.g. 1.40 for 1.40.0)
 TRACK = $(basename $(TAG))
 PLATFORMS = linux/amd64,linux/arm64
@@ -47,7 +48,7 @@ help:
 	@echo "Variables:"
 	@echo "  ORG            - Registry organization (default: gcr.io/odigos)"
 	@echo "  TAG            - Image tag (default: latest)"
-	@echo "  CHART_VERSION  - Odigos Helm chart version to embed (default: same as TAG)"
+	@echo "  CHART_VERSION  - Odigos Helm chart version to embed (default: the Odigos release)"
 	@echo "  PLATFORMS      - Target platforms (default: linux/amd64,linux/arm64)"
 	@echo ""
 	@echo "Example usage:"
