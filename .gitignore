@@ -4,6 +4,13 @@ go.work.sum
 # Helm chart archive for //go:embed (fetch with `make -C installer vendor-helm-chart`)
 /installer/odigos-chart.tgz
 /installer/helm-chart-odigos-*.tgz
-# Verification-only schema overlay with a real token (`make data-test`); never commit
+# Verification-only schema overlay (`make data-test`); never commit
 /data-test/
+# Local-only files
+/RELEASING.md
+/CLAUDE.md
+/hack/rebuild-component-binaries.sh
+/hack/patch-component-images.sh
+/hack/patch-component-images.Dockerfile
+/hack/image-config-stage.py
 /installer/installer
